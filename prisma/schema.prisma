@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Deposit {
+  id           Int     @id @default(autoincrement())
+  user         String
+  amount       String
+  totalTickets String
+  txHash       String  @unique
+  timestamp    BigInt
+  blockHeight  Int
+
+  @@index([user])
+  @@index([timestamp])
+}
+
+model WithdrawalRequest {
+  id          Int    @id @default(autoincrement())
+  user        String
+  amount      String
+  availableAt BigInt
+  txHash      String @unique
+  timestamp   BigInt
+  blockHeight Int
+
+  @@index([user])
+  @@index([timestamp])
+}
+
+model WithdrawalClaim {
+  id        Int    @id @default(autoincrement())
+  user      String
+  amount    String
+  txHash    String @unique
+  timestamp BigInt
+  blockHeight Int
+
+  @@index([user])
+  @@index([timestamp])
+}
+
+model Draw {
+  id        Int    @id @default(autoincrement())
+  round     Int
+  winner    String
+  prize     String
+  txHash    String @unique
+  timestamp BigInt
+  blockHeight Int
+
+  @@index([round])
+  @@index([timestamp])
+}
+
+model IndexerState {
+  id                Int @id @default(autoincrement())
+  lastProcessedBlock Int
+  lastUpdateTime    BigInt
+}

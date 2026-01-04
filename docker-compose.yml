@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  casperpot-backend:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: "file:./prisma/dev.db"
+      CASPER_NODE_URL: "http://casper-node:11101/rpc"
+      CASPER_CHAIN_NAME: "casper-net-1"
+      CASPERPOT_CONTRACT_HASH: "${CASPERPOT_CONTRACT_HASH:-hash-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}"
+      PORT: "3001"
+      POLLING_INTERVAL: "15000"
+    volumes:
+      - ./prisma:/app/prisma
+    networks:
+      - casperpot-network
+    restart: unless-stopped
+
+networks:
+  casperpot-network:
+    driver: bridge
